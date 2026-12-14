@@ -1,0 +1,1110 @@
+/* кольори темної теми */
+:root {
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --surface: #12161d;
+  --surface-2: #1a2029;
+  --line: #232a35;
+  --field: #6b7484;
+  --text: #e8ecf3;
+  --text-2: #9aa3b2;
+  --text-3: #848da0;
+  --income: #6fd39a;
+  --warn: #e9b44c;
+  --danger: #ff7d70;
+  /* світліший червоний для тексту в чипі */
+  --danger-text: #ff9d94;
+  --accent: #22d3ee;
+  --accent-ink: #0b0e13;
+  --accent-soft: rgba(34, 211, 238, .12);
+  --bar-ok: #22d3ee;
+  --shadow: 0 4px 18px rgba(0, 0, 0, .35);
+  --c-housing: #82aaff;
+  --c-housing-bg: rgba(130, 170, 255, 0.13);
+  --c-food: #a78bfa;
+  --c-food-bg: rgba(167, 139, 250, 0.13);
+  --c-cafe: #f472b6;
+  --c-cafe-bg: rgba(244, 114, 182, 0.13);
+  --c-transport: #22d3ee;
+  --c-transport-bg: rgba(34, 211, 238, 0.13);
+  --c-fun: #c084fc;
+  --c-fun-bg: rgba(192, 132, 252, 0.13);
+  --c-health: #e879f9;
+  --c-health-bg: rgba(232, 121, 249, 0.13);
+  --c-salary: #818cf8;
+  --c-salary-bg: rgba(129, 140, 248, 0.13);
+  --c-sidejob: #7dd3fc;
+  --c-sidejob-bg: rgba(125, 211, 252, 0.13);
+}
+
+/* шрифт Fixel Text */
+@font-face {
+  font-family: 'Fixel Text';
+  src: url('../fonts/FixelText-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fixel Text';
+  src: url('../fonts/FixelText-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fixel Text';
+  src: url('../fonts/FixelText-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Fixel Text', system-ui, sans-serif;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* на телефоні бокова панель прихована, знизу таб-бар */
+.sidebar {
+  display: none;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+main {
+  flex: 1;
+  padding: 16px;
+  /* запас знизу під таб-бар і кнопку + */
+  padding-bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 2px 0;
+}
+
+.screen-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.page-sub {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* картки */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.card-label {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+/* картка залишку */
+.balance-card {
+  border-left: 3px solid var(--accent);
+}
+
+.balance {
+  font-size: 40px;
+  font-weight: 600;
+  margin-top: 4px;
+  letter-spacing: -.5px;
+}
+
+.balance-sub {
+  color: var(--text-2);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* три міні-картки підсумку */
+.totals {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.total {
+  flex: 1;
+  min-width: 104px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+}
+
+.total-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.total-ico.income {
+  background: rgba(111, 211, 154, 0.14);
+  color: var(--income);
+}
+
+.total-ico.expense {
+  background: rgba(255, 125, 112, 0.12);
+  color: var(--danger);
+}
+
+.total-ico.saving {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.total-label {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.total-value {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.total-note {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.text-income {
+  color: var(--income);
+}
+
+/* ліміти */
+.limits-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 2px 0;
+}
+
+.limits-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.limits-today {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.limits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.limit {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--line);
+}
+
+.limit-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.limit-cat {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  min-width: 0;
+}
+
+.limit-fact {
+  color: var(--text-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.limit-fact b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* іконка категорії */
+.cat-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cat-ico svg {
+  display: block;
+}
+
+/* чип стану ліміту */
+.state-chip {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.state-chip.warn {
+  color: var(--warn);
+  background: rgba(233, 180, 76, 0.13);
+}
+
+.state-chip.over {
+  color: var(--danger-text);
+  background: rgba(255, 125, 112, 0.13);
+}
+
+/* смуга ліміту з позначкою "сьогодні" */
+.bar {
+  background: var(--surface-2);
+  height: 8px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--bar-ok);
+}
+
+.limit.warn .bar-fill {
+  background: var(--warn);
+}
+
+.limit.over .bar-fill {
+  background: var(--danger);
+}
+
+.today-mark {
+  position: absolute;
+  width: 2px;
+  height: 14px;
+  top: -3px;
+  background: var(--text);
+  border-radius: 1px;
+}
+
+/* фільтри-чипи */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+/* операції: день і рядки */
+.days {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+  font-size: 14px;
+  padding: 2px 4px 0;
+}
+
+.day-sum {
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.day-sum.plus {
+  color: var(--income);
+}
+
+.op {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+
+.op-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.op-cat {
+  font-weight: 500;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.op-comment {
+  color: var(--text-3);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.op-sum {
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.op-sum.plus {
+  color: var(--income);
+}
+
+/* картки у другій колонці */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sum-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.sum-row b {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.sum-row.total-row {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 15px;
+}
+
+.sum-row.total-row b {
+  font-size: 17px;
+}
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.cat-row .cat-ico {
+  width: 30px;
+  height: 30px;
+}
+
+.cat-row .cat-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cat-row .cat-sum {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cat-row .cat-pct {
+  color: var(--text-3);
+  font-size: 12px;
+  width: 42px;
+  text-align: right;
+}
+
+/* попередження про перевищений ліміт */
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alert-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 125, 112, 0.1);
+  border: 1px solid rgba(255, 125, 112, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.alert-card .alert-ico {
+  color: var(--danger);
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* графіки */
+.chart-card svg,
+#chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.chart-sub {
+  color: var(--text-3);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.donut-card svg {
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.donut-total {
+  fill: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.donut-label {
+  fill: var(--text-3);
+  font-size: 11px;
+}
+
+/* коли даних немає */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 16px;
+  color: var(--text-3);
+  font-size: 14px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.empty-ico {
+  display: flex;
+  color: var(--text-3);
+}
+
+/* форма нової операції */
+.type-switch {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.type-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-2);
+  font: inherit;
+  font-weight: 500;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.type-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* помилка біля поля */
+.field-error {
+  display: block;
+  color: var(--danger);
+  font-size: 12px;
+  min-height: 14px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  padding: 12px 14px;
+}
+
+/* велике поле суми */
+.field .amount-input {
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: -.5px;
+  padding: 14px;
+}
+
+/* вибір категорії */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cat-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 6px;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cat-pick .cat-ico {
+  width: 32px;
+  height: 32px;
+}
+
+.cat-pick.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* кнопка Зберегти */
+.save-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+/* зміна ліміту */
+.limit-edit {
+  display: flex;
+  gap: 8px;
+}
+
+.limit-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  padding: 10px 12px;
+}
+
+.limit-save {
+  width: auto;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* бокова панель (ПК) */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 20px 16px 8px;
+}
+
+.brand-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* кнопка нової операції в боковій панелі */
+.side-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 12px 4px;
+  padding: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.side-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* таб-бар знизу на мобілці */
+.tabbar {
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-3);
+  text-decoration: none;
+  font-size: 11px;
+  padding: 9px 4px 11px;
+}
+
+.tab.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* кругла кнопка + */
+.add-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  z-index: 3;
+}
+
+/* видимий фокус */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* переходи, вимикаються при reduced-motion */
+a,
+button,
+input,
+select {
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* від 900px: панель зліва і дві колонки */
+@media (min-width: 900px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 232px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .page {
+    max-width: none;
+    margin: 0;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    padding-bottom: 24px;
+  }
+
+  /* одна колонка по центру */
+  main.single {
+    grid-template-columns: minmax(0, 540px);
+    justify-content: center;
+  }
+
+  .col {
+    gap: 14px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .balance {
+    font-size: 34px;
+  }
+
+  .limit,
+  .op {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .limits-list,
+  .days {
+    gap: 10px;
+  }
+
+  .total {
+    padding: 10px;
+  }
+
+  .screen-title {
+    font-size: 22px;
+  }
+
+  .day-head {
+    font-size: 13px;
+  }
+
+  .op-cat,
+  .limit-cat {
+    font-size: 13px;
+  }
+
+  .tabbar {
+    display: none;
+  }
+
+  /* на ПК кнопка + у боковій панелі */
+  .add-btn {
+    display: none;
+  }
+}
+
+/* вузькі екрани без горизонтального скролу */
+@media (max-width: 420px) {
+  .totals {
+    flex-wrap: wrap;
+  }
+
+  .total {
+    min-width: 0;
+    flex: 1 1 100px;
+  }
+
+  .chips {
+    flex-wrap: wrap;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .limits-head,
+  .limit-head,
+  .day-head,
+  .sum-row {
+    flex-wrap: wrap;
+  }
+
+  .op-info {
+    min-width: 0;
+  }
+}
+
+/* перемикач місяця */
+.month-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px 0;
+}
+
+.ms-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ms-btn.off {
+  color: var(--text-3);
+  opacity: .45;
+}
+
+.ms-label {
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 132px;
+  text-align: center;
+}
+
+/* пошук і фільтр категорій */
+.op-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.op-filters input,
+.op-filters select {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+/* рядок операції */
+a.op {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* зміна до минулого місяця у звіті */
+.cat-row .cat-delta {
+  width: 78px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.cat-row .cat-delta.up {
+  color: var(--danger-text);
+}
+
+.cat-row .cat-delta.down {
+  color: var(--income);
+}
+
+/* підказка під карткою статистики */
+.stat-note {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* кнопки даних */
+.data-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ghost-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--field);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ghost-btn.danger {
+  color: var(--danger-text);
+  border-color: rgba(255, 125, 112, .4);
+}
+
+/* кнопка Видалити */
+.danger-btn {
+  width: 100%;
+  background: rgba(255, 125, 112, .12);
+  color: var(--danger-text);
+  border: 1px solid rgba(255, 125, 112, .4);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px;
+  cursor: pointer;
+}

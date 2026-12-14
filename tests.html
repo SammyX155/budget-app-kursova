@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тести</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>Бюджет</span></div>
+      <a class="side-add" href="new.html"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Нова операція</span></a>
+      <nav class="side-nav">
+        <a class="side-link" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg><span>Місяць</span></a>
+        <a class="side-link" href="operations.html"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg><span>Операції</span></a>
+        <a class="side-link" href="report.html"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg><span>Звіт</span></a>
+        <a class="side-link" href="limits.html"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Ліміти</span></a>
+      </nav>
+    </aside>
+    <div class="page">
+    <main class="single">
+      <div class="col">
+        <header class="page-head">
+          <h1 class="screen-title">Тести розрахунків</h1>
+          <p class="page-sub">тести 1-14 і перевірка ширини екрана, запускаються скриптом нижче</p>
+        </header>
+        <!-- рядки результатів додає скрипт нижче -->
+        <div id="results" class="card"></div>
+      </div>
+    </main>
+    <nav class="tabbar">
+      <a class="tab" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg><span>Місяць</span></a>
+      <a class="tab" href="operations.html"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg><span>Операції</span></a>
+      <a class="tab" href="report.html"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg><span>Звіт</span></a>
+      <a class="tab" href="limits.html"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Ліміти</span></a>
+    </nav>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/budget.js"></script>
+  <script>
+    // тести розрахунків
+    const lines = [];
+
+    function addTest(num, ok, expected, actual) {
+      if (ok) {
+        lines.push('тест ' + num + ': ок');
+      } else {
+        lines.push('тест ' + num + ': помилка, очікували ' + expected + ', отримали ' + actual);
+      }
+    }
+
+    // тест 1: 74,9997 це ще норма
+    const usage1 = limitUsage(224999, 300000);
+    addTest(1, Math.abs(usage1 - 74.9997) < 0.0001 && limitState(usage1) === 'normal', '74,9997 і normal', usage1 + ' і ' + limitState(usage1));
+
+    // тест 2: рівно 75 це вже увага
+    const usage2 = limitUsage(225000, 300000);
+    addTest(2, usage2 === 75 && limitState(usage2) === 'warning', '75 і warning', usage2 + ' і ' + limitState(usage2));
+
+    // тест 3: рівно 100 це перевищено
+    const usage3 = limitUsage(300000, 300000);
+    addTest(3, usage3 === 100 && limitState(usage3) === 'over', '100 і over', usage3 + ' і ' + limitState(usage3));
+
+    // тест 4: сума 0 або від'ємна
+    const r4a = validateOperation({ type: 'expense', amount: '0', categoryId: 'cafe', date: '2026-12-22' }, categories, '2026-12');
+    const r4b = validateOperation({ type: 'expense', amount: '-5', categoryId: 'cafe', date: '2026-12-22' }, categories, '2026-12');
+    const msg4 = 'Сума має бути більшою за нуль';
+    addTest(4, !r4a.ok && r4a.errors.amount === msg4 && !r4b.ok && r4b.errors.amount === msg4, msg4, JSON.stringify([r4a.errors, r4b.errors]));
+
+    // тест 5: невірний формат суми
+    const r5a = validateOperation({ type: 'expense', amount: '12,345', categoryId: 'cafe', date: '2026-12-22' }, categories, '2026-12');
+    const r5b = validateOperation({ type: 'expense', amount: 'abc', categoryId: 'cafe', date: '2026-12-22' }, categories, '2026-12');
+    const msg5 = 'Помилка формату суми';
+    addTest(5, !r5a.ok && r5a.errors.amount === msg5 && !r5b.ok && r5b.errors.amount === msg5, msg5, JSON.stringify([r5a.errors, r5b.errors]));
+
+    // тест 6: правило negative переносить лише мінус
+    addTest(6, carryover(-50000, 'negative') === -50000, '-50000', carryover(-50000, 'negative'));
+
+    // тест 7: плюсовий залишок при negative не переноситься
+    addTest(7, carryover(80000, 'negative') === 0, '0', carryover(80000, 'negative'));
+
+    // тест 8: без доходів частку заощаджень не рахуємо
+    addTest(8, savingsRate(0, 10000) === null, 'null', savingsRate(0, 10000));
+
+    // тест 9: грудень на демо-даних
+    const dec = monthTotals(operations, '2026-12');
+    const balance9 = balance(settings.carryover, dec.income, dec.expense);
+    const savings9 = savingsRate(dec.income, dec.expense);
+    addTest(9, balance9 === 1483000 && Math.abs(savings9 - 32.45) < 0.01, 'B=1483000 і s≈32,45', 'B=' + balance9 + ' і s=' + savings9);
+
+    // тест 10: нова витрата Кафе 100 грн
+    const r10 = validateOperation({ type: 'expense', amount: '100', categoryId: 'cafe', date: '2026-12-22' }, categories, '2026-12');
+    const op10 = r10.operation;
+    op10.id = 25;
+    const dec10 = monthTotals(operations.concat([op10]), '2026-12');
+    const cafe10 = dec10.byCategory.cafe;
+    const balance10 = balance(settings.carryover, dec10.income, dec10.expense);
+    addTest(10, r10.ok && cafe10 === 346000 && limitState(limitUsage(cafe10, 300000)) === 'over' && balance10 === 1473000,
+      'Кафе 3460/3000 перевищено +460, B=1473000', 'cafe=' + cafe10 + ' B=' + balance10);
+
+    // тест 11: (2.8) грудень d=22, листопад d=30
+    const nov = monthTotals(operations, '2026-11');
+    const avgDec = avgDailyExpense(dec.expense, 22);
+    const avgNov = avgDailyExpense(nov.expense, 30);
+    addTest(11, dec.expense === 2837000 && Math.abs(avgDec - 128954.5455) < 0.001 && nov.expense === 3985100 && Math.abs(avgNov - 132836.6667) < 0.001,
+      'a≈128954,5455 і a≈132836,6667', 'a=' + avgDec + ' / ' + avgNov);
+
+    // тест 12: (2.9) прогноз на кінець грудня
+    const forecast12 = forecastExpense(dec.expense, 22, 31);
+    addTest(12, Math.abs(forecast12 - 3997590.9091) < 0.001, 'F≈3997590,9091', 'F=' + forecast12);
+
+    // тест 13: (2.10) грудень до листопада і випадок, коли було 0
+    const delta13 = expenseChange(dec.expense, nov.expense);
+    addTest(13, Math.abs(delta13 + 28.8098) < 0.001 && expenseChange(100000, 0) === null, 'Δ≈-28,8098 і null', 'Δ=' + delta13 + ', ' + expenseChange(100000, 0));
+
+    // тест 14: перенесення в листопад і грудень
+    const carryNov = carryoverForMonth(operations, '2026-11', settings.carryoverRule, settings.firstCarryover, settings.firstMonth);
+    const carryDec = carryoverForMonth(operations, '2026-12', settings.carryoverRule, settings.firstCarryover, settings.firstMonth);
+    addTest(14, carryNov === 305100 && carryDec === 120000 && carryDec === settings.carryover, '305100 і 120000', carryNov + ' і ' + carryDec);
+
+    // немає горизонтальної прокрутки
+    if (document.documentElement.scrollWidth <= window.innerWidth) {
+      lines.push('перевірка ширини екрана: ок, горизонтальної прокрутки немає');
+    } else {
+      lines.push('перевірка ширини екрана: помилка, є горизонтальна прокрутка');
+    }
+
+    const box = document.getElementById('results');
+    for (const line of lines) {
+      const p = document.createElement('p');
+      p.textContent = line;
+      box.appendChild(p);
+    }
+  </script>
+</body>
+</html>
